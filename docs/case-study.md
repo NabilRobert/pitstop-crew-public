@@ -82,6 +82,26 @@ Pitstop is the opposite:
     app's own tables, labelled SIMULATED, and audited. It never reaches
     Google Ads.
 
+## Running it unattended
+
+The project is as much about operating agents as building them:
+
+- **A monthly spend ceiling.** The pipeline refuses to start a run once
+  the month's tracked AI cost passes the cap. It doesn't just alert
+  afterwards.
+- **A dead-man's switch.** It catches the schedule itself going quiet, not
+  only runs that fail.
+- **Loud failures.** An empty model response retries with a larger budget,
+  then fails the run and sends an alert. It is never saved as a blank
+  draft.
+- **Recovery.** A run orphaned by a crash is marked failed automatically.
+- **Read-only demo access is enforced on the server.** A demo login gets
+  a 403 on anything but a read; the buttons aren't just hidden.
+
+The backend tests focus on the logic where a silent bug would matter most:
+the critic's approval decision, secret redaction, the spend ceiling, and
+the keyword optimizer's ranking.
+
 ## How it ran, by the numbers
 
 The daily pipeline ran from **9 August to 6 October 2026**, when the
@@ -238,6 +258,10 @@ because of the rule change in item 2, which is counted there.
   model calls. That's what every number above measures.
 - **Simulated:** the ad launch. The real Google Ads write path isn't built.
 - **Single-user:** one owner login, plus an optional read-only demo login.
+  No multi-tenancy.
+- **Names and places:** the advertiser and its stock are generated too. The
+  places in the data come from the generator's fixed profile, and are
+  illustrative.
 
 ## What I'd do next
 
