@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="frontend/public/logo.png" alt="Pitstop logo" width="120" />
+
 # Pitstop
 
 [![CI](https://github.com/NabilRobert/pitstop-crew-public/actions/workflows/ci.yml/badge.svg)](https://github.com/NabilRobert/pitstop-crew-public/actions/workflows/ci.yml)
+
+</div>
 
 An AI performance dashboard for Google Ads, and a case study of an agent
 system; the data is synthetic. A small team of LLM agents reads an
@@ -62,24 +68,34 @@ npm run dev:backend                                  # API on :8000
 npm run dev:frontend                                 # UI on :5173
 ```
 
-Running a pipeline makes paid model calls, through any OpenAI-compatible
-endpoint: set its URL and key in `.env`. To look at the UI with no backend
-and no keys, run `npm run mock-api -w frontend`, which serves test data on
-`:8000`.
+> [!NOTE]
+> Running a pipeline makes paid model calls, through any OpenAI-compatible
+> endpoint: set its URL and key in `.env`.
+
+> [!TIP]
+> To look at the UI with no backend and no keys, run
+> `npm run mock-api -w frontend`, which serves test data on `:8000`.
+
+## Tests
 
 Tests: `npm run test:backend`, `npm run test:frontend` and
 `npm run typecheck -w frontend`.
 
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs these on
+every pull request, and also builds both packages
+(`npm run build -w backend`, `npm run build -w frontend`) and checks that
+every evidence query has a committed result.
+
 ## Layout
 
-```
-backend/        the API, agents, pipeline and keyword optimizer (TypeScript, Express, Postgres)
-frontend/       the dashboard (Vue 3, Vite, Tailwind)
-db/             the database schema
-evidence/       the SQL behind every number in the case study
-deploy/demo/    the read-only demo stack, and the check that it can't spend money
-docs/           the guide, case study, evidence, user manual and planning docs
-```
+| Folder | What it holds |
+|---|---|
+| `backend/` | the API, agents, pipeline and keyword optimizer (TypeScript, Express, Postgres) |
+| `frontend/` | the dashboard (Vue 3, Vite, Tailwind) |
+| `db/` | the database schema |
+| `evidence/` | the SQL behind every number in the case study |
+| `deploy/demo/` | the read-only demo stack, and the check that it can't spend money |
+| `docs/` | the guide, case study, evidence, user manual and planning docs |
 
 ## Docs
 
